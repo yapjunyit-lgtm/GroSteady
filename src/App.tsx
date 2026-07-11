@@ -1,5 +1,4 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { useApp } from './context/AppContext';
 import PhoneFrame from './components/layout/PhoneFrame';
 import PageTransition from './components/transitions/PageTransition';
@@ -18,7 +17,7 @@ export default function App() {
 
   if (!state.isOnboardingComplete) {
     return (
-      <div className="min-h-screen bg-surface-50 flex items-center justify-center">
+      <div className="h-dvh w-full sm:bg-surface-200 sm:flex sm:items-center sm:justify-center">
         <PhoneFrame>
           <Onboarding />
         </PhoneFrame>
@@ -27,7 +26,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-surface-50 flex items-center justify-center">
+    <div className="h-dvh w-full sm:bg-surface-200 sm:flex sm:items-center sm:justify-center">
       <PhoneFrame>
         <PageTransition>
           <Routes location={location}>

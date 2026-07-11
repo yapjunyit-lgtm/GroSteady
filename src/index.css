@@ -8,11 +8,23 @@
   box-sizing: border-box;
 }
 
+html, body {
+  height: 100%;
+  /* Prevent overscroll/bounce on mobile */
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
 :root {
   --gro-500: #309030;
   --gro-600: #1c7c1c;
   --gro-700: #007800;
   --gro-800: #006400;
+  /* Safe area insets for notched phones */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
 }
 
 body {
@@ -45,13 +57,15 @@ body {
     0 0 40px rgba(0, 120, 0, 0.05);
 }
 
-/* Phone frame shadow */
-.phone-shadow {
-  box-shadow:
-    0 0 0 2px #d8d8d8,
-    0 0 0 4px #b4b4b4,
-    0 10px 40px rgba(0, 0, 0, 0.15),
-    0 0 80px rgba(0, 120, 0, 0.03);
+/* Phone frame shadow — only visible on desktop (sm+) */
+@media (min-width: 640px) {
+  .phone-shadow {
+    box-shadow:
+      0 0 0 2px #d8d8d8,
+      0 0 0 4px #b4b4b4,
+      0 10px 40px rgba(0, 0, 0, 0.15),
+      0 0 80px rgba(0, 120, 0, 0.03);
+  }
 }
 
 /* Gradient backgrounds */
